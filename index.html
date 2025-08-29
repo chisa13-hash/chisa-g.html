@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMOZA Community Based Organization (CBO)</title>
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --secondary-color: #81c784;
+            --accent-color: #ff8f00;
+            --text-color: #333;
+            --light-bg: #f5f5f5;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body { color: var(--text-color); line-height: 1.6; }
+        a { text-decoration: none; color: var(--primary-color); }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo span { color: var(--accent-color); }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li { margin-left: 30px; }
+
+        .nav-links a {
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary-color); }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            margin-top: 60px;
+        }
+
+        .hero-content { max-width: 800px; margin: 0 auto; }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover { background-color: #e65100; }
+
+        .section { padding: 80px 0; }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+        }
+
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 30px;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .features { background-color: var(--light-bg); }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover { transform: translateY(-10px); }
+
+        .feature-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .media-chat { background-color: var(--light-bg); }
+
+        .chat-container {
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: var(--white);
+        }
+
+        .chat-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        .chat-messages {
+            height: 500px;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 15px;
+        }
+
+        .admin-message {
+            align-self: flex-end;
+            background-color: var(--secondary-color);
+            border-bottom-right-radius: 0;
+        }
+
+        .media-content {
+            max-width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .media-content img, .media-content video {
+            max-width: 100%;    
+            max-height: 300px;
+            object-fit: contain;
+            display: block;
+            cursor: pointer;
+        }
+
+        .message-info {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #d32f2f;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-left: 10px;
+            display: none;
+        }
+
+        .admin-section {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+        }
+
+        .admin-container {
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .login-form, .admin-upload { display: none; }
+        
+        .phone-login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .form-group { margin-bottom: 15px; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .upload-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .upload-btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        #media-upload { display: none; }
+
+        .file-preview {
+            display: none;
+            margin-top: 15px;
+        }
+
+        .file-preview img, .file-preview video {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 5px;
+        }
+
+        .submit-btn {
+            background-color: var(--accent-color);
+            color: var(--white);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin: 10px 5px;
+        }
+        
+        .submit-btn:hover { background-color: #e65100; }
+        .submit-btn:disabled { background-color: #ccc; cursor: not-allowed; }
+
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .footer-column ul { list-style: none; }
+        .footer-column ul li { margin-bottom: 10px; }
+        .footer-column ul li a { color: var(--white); }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .about-content { flex-direction: column; }
+            .about-text { padding-right: 0; margin-bottom: 30px; }
+            .message { max-width: 90%; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">UMOZA<span>.org</span></a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#media">Media Chat</a></li>
+                    <li><a href="#admin">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>UMOZA COMMUNITY BASED ORGANISATION (CBO)</h1>
+                <p>Empowering communities, protecting nature, and improving livelihoods in Mzimba, Malawi</p>
+                <a href="#about" class="btn">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>UMOZA community based organization (CBO) is nonprofit organization found in the area of T.A muzikubola area, in the district of mzimba, in northern Malawi. it is working towards improving economic status of people, protecting nature, by community engagement.</p>
+                    <p>Our mission is to empower individuals and communities to take charge of their development and wellbeing through sustainable and inclusive programs. With focus on livelihood, education, health, agriculture and environmental conservation.</p>
+                    <p>Umoza CBO aims to create positive change and improve the quality of life for all community members in communities of Chipata and contribute towards reducing climate change by taking part in planting trees and protecting nature.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Community gathering">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section features" id="features">
+        <div class="container">
+            <h2 class="section-title">Our Purpose & Activities</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Purpose</h3>
+                    <p>To fundraise for our activities and find donors to support the CBO in order to improve and increase its activities.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Education Support</h3>
+                    <p>Supporting both primary and secondary school students, especially from economically struggling families.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Environmental Conservation</h3>
+                    <p>Encouraging tree planting to increase carbon sinks and reduce greenhouse effect.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Community Empowerment</h3>
+                    <p>Empowering youths and women by establishing groups through which they access loans and cash transfers.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Health Promotion</h3>
+                    <p>Promoting community health by encouraging sanitation, proper waste management, prenatal clinics.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Sustainable Agriculture</h3>
+                    <p>Promoting sustainable and silent agriculture, such as organic farming.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section media-chat" id="media">
+        <div class="container">
+            <h2 class="section-title">Community Chat</h2>
+            <div class="chat-container">
+                <div class="chat-header">UMOZA Community Updates</div>
+                <div class="chat-messages" id="chat-messages">
+                    <p style="text-align: center; padding: 20px;">No community updates yet.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section admin-section" id="admin">
+        <div class="container">
+            <h2 class="section-title">Admin Portal</h2>
+            <div class="admin-container">
+                <div class="login-form" id="login-form-container">
+                    <h3 style="text-align: center; margin-bottom: 20px;">Admin Login</h3>
+                    <form class="phone-login-form" id="phoneLoginForm">
+                        <div class="form-group">
+                            <label for="phone-number">Phone Number</label>
+                            <input type="tel" id="phone-number" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="admin-password">Password</label>
+                            <input type="password" id="admin-password" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Login</button>
+                    </form>
+                    <p id="auth-error" style="color: red; display: none; text-align: center;"></p>
+                </div>
+                
+                <div class="admin-upload" id="admin-upload">
+                    <form class="upload-form" id="mediaUploadForm">
+                        <div class="form-group">
+                            <label for="media-title">Title</label>
+                            <input type="text" id="media-title" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="media-description">Description</label>
+                            <textarea id="media-description"></textarea>
+                        </div>
+                        
+                        <div class="upload-wrapper">
+                            <label for="media-upload" class="upload-btn">
+                                <i class="fas fa-upload"></i> Choose Media File
+                            </label>
+                            <span id="media-file-name">No file selected</span>
+                            <input type="file" id="media-upload" accept="image/*,video/*">
+                        </div>
+                        
+                        <div class="file-preview" id="media-preview">
+                            <img id="preview-image" src="#" alt="Preview" style="display: none;">
+                            <video id="preview-video" controls style="display: none;"></video>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">Post to Community Chat</button>
+                        <button type="button" class="submit-btn" id="logout-btn" style="background-color: #d32f2f;">Logout</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About UMOZA</h3>
+                    <p>UMOZA CBO is a nonprofit organization working towards improving economic status of people, protecting nature, through community engagement in Mzimba, Malawi.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> T.A Mzikubola, Mzimba, Malawi</li>
+                        <li><i class="fas fa-envelope"></i> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="47322a283d2629223307202a262e2b6924282a">[email&#160;protected]</a></li>
+                        <li><i class="fas fa-phone"></i> 0996403020 / 0888744215</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 UMOZA Community Based Organization. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Post management system using localStorage
+        class PostManager {
+            constructor() {
+                this.posts = this.loadPosts();
+            }
+
+            loadPosts() {
+                try {
+                    const saved = localStorage.getItem('umoza_posts');
+                    return saved ? JSON.parse(saved) : [];
+                } catch (error) {
+                    return [];
+                }
+            }
+
+            savePosts() {
+                localStorage.setItem('umoza_posts', JSON.stringify(this.posts));
+            }
+
+            addPost(postData) {
+                const post = {
+                    id: Date.now(),
+                    ...postData,
+                    timestamp: Date.now()
+                };
+                this.posts.unshift(post);
+                this.savePosts();
+                this.displayPosts();
+                return post;
+            }
+
+            deletePost(id) {
+                this.posts = this.posts.filter(post => post.id !== parseInt(id));
+                this.savePosts();
+                this.displayPosts();
+            }
+
+            displayPosts() {
+                const chatMessages = document.getElementById('chat-messages');
+                
+                if (this.posts.length === 0) {
+                    chatMessages.innerHTML = '<p style="text-align: center; padding: 20px;">No community updates yet.</p>';
+                    return;
+                }
+
+                chatMessages.innerHTML = '';
+                
+                this.posts.forEach(post => {
+                    const messageEl = document.createElement('div');
+                    messageEl.className = 'message admin-message';
+                    messageEl.dataset.postId = post.id;
+
+                    let mediaContent = '';
+                    if (post.mediaUrl) {
+                        if (post.mediaType === 'image') {
+                            mediaContent = `
+                                <div class="media-content">
+                                    <img src="${post.mediaUrl}" alt="${post.title}">
+                                </div>
+                            `;
+                        } else if (post.mediaType === 'video') {
+                            mediaContent = `
+                                <div class="media-content">
+                                    <video controls>
+                                        <source src="${post.mediaUrl}" type="video/mp4">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                </div>
+                            `;
+                        }
+                    }
+
+                    const date = new Date(post.timestamp).toLocaleString();
+                    const isAdmin = sessionStorage.getItem('adminLoggedIn') === 'true';
+
+                    messageEl.innerHTML = `
+                        ${mediaContent}
+                        <div class="message-text">
+                            <strong>${post.title}</strong><br>
+                            ${post.description || ''}
+                        </div>
+                        <div class="message-info">
+                            <span>${post.adminName || 'Admin'}</span>
+                            <span>${date}</span>
+                            <button class="delete-btn" onclick="postManager.deletePost(${post.id})" style="display: ${isAdmin ? 'block' : 'none'}">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    `;
+
+                    chatMessages.appendChild(messageEl);
+                });
+            }
+        }
+
+        // Initialize post manager
+        const postManager = new PostManager();
+
+        // Admin credentials
+        const ADMIN_CREDENTIALS = {
+            '0888744215': { password: 'pjchisangwi123', name: 'PJ Chisangwi' },
+            '0880780962': { password: 'timothy123', name: 'Timothy Chisangwi' }
+        };
+
+        // DOM elements
+        const loginFormContainer = document.getElementById('login-form-container');
+        const adminUploadSection = document.getElementById('admin-upload');
+        const phoneLoginForm = document.getElementById('phoneLoginForm');
+        const mediaUploadForm = document.getElementById('mediaUploadForm');
+        const mediaUploadInput = document.getElementById('media-upload');
+        const mediaFileNameSpan = document.getElementById('media-file-name');
+        const mediaPreviewDiv = document.getElementById('media-preview');
+        const previewImage = document.getElementById('preview-image');
+        const previewVideo = document.getElementById('preview-video');
+        const authError = document.getElementById('auth-error');
+        const logoutBtn = document.getElementById('logout-btn');
+
+        // Show login form by default
+        loginFormContainer.style.display = 'block';
+        adminUploadSection.style.display = 'none';
+
+        // Check if admin is already logged in
+        if (sessionStorage.getItem('adminLoggedIn') === 'true') {
+            loginFormContainer.style.display = 'none';
+            adminUploadSection.style.display = 'block';
+        }
+
+        // Handle login
+        phoneLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const phoneNumber = document.getElementById('phone-number').value.trim();
+            const password = document.getElementById('admin-password').value.trim();
+            
+            if (!phoneNumber || !password) {
+                authError.textContent = 'Please enter both phone number and password.';
+                authError.style.display = 'block';
+                return;
+            }
+            
+            if (ADMIN_CREDENTIALS[phoneNumber] && ADMIN_CREDENTIALS[phoneNumber].password === password) {
+                // Successful login
+                loginFormContainer.style.display = 'none';
+                adminUploadSection.style.display = 'block';
+                authError.style.display = 'none';
+                
+                sessionStorage.setItem('adminLoggedIn', 'true');
+                sessionStorage.setItem('adminPhone', phoneNumber);
+                sessionStorage.setItem('adminName', ADMIN_CREDENTIALS[phoneNumber].name);
+                
+                postManager.displayPosts(); // Refresh to show delete buttons
+            } else {
+                authError.textContent = 'Invalid phone number or password.';
+                authError.style.display = 'block';
+            }
+        });
+
+        // Handle logout
+        logoutBtn.addEventListener('click', () => {
+            sessionStorage.clear();
+            loginFormContainer.style.display = 'block';
+            adminUploadSection.style.display = 'none';
+            authError.style.display = 'none';
+            phoneLoginForm.reset();
+            postManager.displayPosts(); // Refresh to hide delete buttons
+        });
+
+        // Handle file selection
+        mediaUploadInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            mediaFileNameSpan.textContent = file.name;
+            mediaPreviewDiv.style.display = 'block';
+            
+            if (file.type.startsWith('image/')) {
+                previewImage.style.display = 'block';
+                previewVideo.style.display = 'none';
+                
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    previewImage.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            } else if (file.type.startsWith('video/')) {
+                previewImage.style.display = 'none';
+                previewVideo.style.display = 'block';
+                
+                const videoURL = URL.createObjectURL(file);
+                previewVideo.src = videoURL;
+            }
+        });
+
+        // Handle form submission - FIXED POST BUTTON
+        mediaUploadForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const file = mediaUploadInput.files[0];
+            const title = document.getElementById('media-title').value.trim();
+            const description = document.getElementById('media-description').value.trim();
+            const adminName = sessionStorage.getItem('adminName') || 'Admin';
+
+            if (!title) {
+                alert('Please enter a title for your post.');
+                return;
+            }
+
+            let mediaUrl = null;
+            let mediaType = null;
+
+            if (file) {
+                // Convert file to base64 for localStorage
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    mediaUrl = e.target.result;
+                    mediaType = file.type.startsWith('image/') ? 'image' : 'video';
+                    
+                    // Add post with media
+                    postManager.addPost({
+                        title,
+                        description,
+                        mediaUrl,
+                        mediaType,
+                        adminName
+                    });
+
+                    // Reset form
+                    mediaUploadForm.reset();
+                    mediaPreviewDiv.style.display = 'none';
+                    mediaFileNameSpan.textContent = 'No file selected';
+                    
+                    alert('Post successfully shared with the community!');
+                };
+                reader.readAsDataURL(file);
+            } else {
+                // Add text-only post
+                postManager.addPost({
+                    title,
+                    description,
+                    adminName
+                });
+
+                // Reset form
+                mediaUploadForm.reset();
+                alert('Post successfully shared with the community!');
+            }
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Load posts on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            postManager.displayPosts();
+        });
+    </script>
+</body>
+</html>
